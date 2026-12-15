@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#e9eee6" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#10171a" />
+    <meta name="description" content="Durak, the classic card game. Play against the computer in your browser." />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>Durak</title>
+    <script>
+      // Apply the saved theme before first paint to avoid a flash.
+      try {
+        const t = JSON.parse(localStorage.getItem('durak.settings') || '{}').theme;
+        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <div class="brand"><span class="logo">♠</span> <span class="name">Durak</span></div>
+        <div class="trump-chip" id="trumpChip" title="Trump suit"></div>
+        <nav class="actions">
+          <button class="icon-btn" id="btnRules" title="Rules" aria-label="Rules">?</button>
+          <button class="icon-btn" id="btnSettings" title="Settings" aria-label="Settings">⚙</button>
+          <button class="icon-btn" id="btnTheme" title="Theme" aria-label="Toggle theme"></button>
+          <button class="btn subtle" id="btnNew">New game</button>
+        </nav>
+      </header>
+      <main id="board" aria-live="polite">
+        <div id="seats"></div>
+        <div id="deckLabel" class="pile-label"></div>
+        <div id="discardLabel" class="pile-label"></div>
+        <div id="cards"></div>
+        <div id="toast" class="toast" role="status"></div>
+      </main>
+      <footer class="actionbar">
+        <div id="status" class="status"></div>
+        <div class="buttons">
+          <button class="btn" id="btnTransfer" hidden>Transfer</button>
+          <button class="btn warn" id="btnTake" hidden>Take</button>
+          <button class="btn primary" id="btnDone" hidden>Done</button>
+        </div>
+      </footer>
+    </div>
+
+    <dialog id="dlgSettings" class="sheet">
+      <form method="dialog" id="settingsForm">
+        <h2>Settings</h2>
+        <label class="row">Opponents
+          <select name="opponents">
+            <option value="1">1</option><option value="2">2</option><option value="3">3</option>
+            <option value="4">4</option><option value="5">5</option>
+          </select>
+        </label>
+        <label class="row">Variant
+          <select name="variant">
+            <option value="podkidnoy">Podkidnoy (throw-in)</option>
+            <option value="perevodnoy">Perevodnoy (transfer)</option>
+          </select>
+        </label>
+        <label class="row">Difficulty
+          <select name="difficulty">
+            <option value="easy">Easy</option><option value="normal">Normal</option><option value="hard">Hard</option>
+          </select>
+        </label>
+        <label class="row">Speed
+          <select name="speed"><option value="relaxed">Relaxed</option><option value="normal">Normal</option><option value="fast">Fast</option></select>
+        </label>
+        <label class="row check"><input type="checkbox" name="firstBoutLimitFive" /> First bout limited to 5 cards</label>
+        <p class="muted small">Changes to players, variant or the first-bout rule start a new game.</p>
+        <div class="dlg-buttons">
+          <button class="btn subtle" value="cancel">Cancel</button>
+          <button class="btn primary" value="save">Save</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="dlgRules" class="sheet">
+      <form method="dialog">
+        <h2>How to play</h2>
+        <div class="rules">
+          <p>Durak uses 36 cards (6 to Ace). Everyone gets 6 cards. The bottom card of the stock is turned up and its suit is <b>trump</b>. The player with the lowest trump attacks first.</p>
+          <p><b>Attacking.</b> Play any card at the player on your left. Once a card is on the table, attackers may <b>throw in</b> more cards whose rank already appears on the table. A bout holds at most 6 attack cards (5 in the first bout, if enabled) and never more than the defender can answer.</p>
+          <p><b>Defending.</b> Beat each attack with a higher card of the same suit, or with any trump (a trump only by a higher trump). If you cannot or do not want to, press <b>Take</b> and pick up every card on the table. Attackers may still throw in before you pick up.</p>
+          <p><b>Transfer</b> (perevodnoy only). Before beating anything, the defender may add a card of the same rank to pass the whole attack to the next player.</p>
+          <p>After the bout everyone refills to 6 from the stock, attackers first, defender last. If you defended, you attack next; if you picked up, you lose your turn.</p>
+          <p>Once the stock is empty, players who run out of cards are safe. The last player holding cards is the <b>durak</b> (the fool).</p>
+          <p class="muted small">Tip: click a card to play it. When defending with a card that can beat several attacks, click the attack you want to cover.</p>
+        </div>
+        <div class="dlg-buttons"><button class="btn primary">Got it</button></div>
+      </form>
+    </dialog>
+
+    <dialog id="dlgOver" class="sheet">
+      <form method="dialog">
+        <div class="over-emoji" id="overEmoji"></div>
+        <h2 id="overTitle"></h2>
+        <p id="overText" class="muted"></p>
+        <div id="overStats" class="stats"></div>
+        <div class="dlg-buttons">
+          <button class="btn subtle" value="close">View table</button>
+          <button class="btn primary" value="again" id="btnAgain">Play again</button>
+        </div>
+      </form>
+    </dialog>
+    <script type="module" src="/src/ui/main.ts"></script>
+  </body>
+</html>

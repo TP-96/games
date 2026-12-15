@@ -1,0 +1,21 @@
+{
+  "name": "durak",
+  "version": "1.0.0",
+  "description": "Durak card game (podkidnoy and perevodnoy) for the browser",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -p . && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "node e2e/play.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
+  },
+  "private": true,
+  "type": "module"
+}
