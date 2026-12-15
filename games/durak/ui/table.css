@@ -68,7 +68,7 @@
 
 /* ---------- seats ---------- */
 .dk-seat {
-  position: absolute; transform: translateX(-50%);
+  position: absolute; transform: translateX(-50%); box-sizing: border-box;
   display: flex; align-items: center; gap: 6px;
   height: 28px; padding: 0 10px;
   background: var(--surface); color: var(--ink);
@@ -95,12 +95,16 @@
 .dk-seats.compact .dk-seat:not(.bottom) .tag, .dk-seats.compact .dk-seat:not(.bottom) .bot { display: none; }
 .dk-seats.compact .dk-seat:not(.bottom) .nm { max-width: 4.5em; }
 .dk-seats.compact .dk-seat { padding: 0 7px; gap: 4px; font-size: 12px; }
+.dk-seat .nm { min-width: 0; flex: 0 1 auto; }
+.dk-seats.tight .dk-seat:not(.bottom) { padding: 0 5px; gap: 3px; font-size: 11px; height: 24px; }
+.dk-seats.tight .dk-seat:not(.bottom) .dot { width: 6px; height: 6px; flex: none; }
+.dk-seats.tight .dk-seat:not(.bottom) .timer { min-width: 0; }
 .dk-seats.compact .dk-seat.attacking:not(.bottom) { border-color: var(--ink); background: var(--ink); color: var(--surface); }
 .dk-seats.compact .dk-seat.defending:not(.bottom), .dk-seats.compact .dk-seat.taking:not(.bottom) { background: var(--red); color: #fff; }
 .dk-seats.compact .dk-seat.attacking .ct, .dk-seats.compact .dk-seat.defending .ct, .dk-seats.compact .dk-seat.taking .ct { color: inherit; opacity: 0.8; }
 
 .dk-pile-label {
-  position: absolute; transform: translateX(-50%);
+  position: absolute; transform: translateX(-50%); box-sizing: border-box;
   font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums;
   color: var(--felt-ink); pointer-events: none; z-index: 1;
 }

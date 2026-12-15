@@ -4,6 +4,8 @@ import {
   act,
   addBot,
   advance,
+  claimHostIfGone,
+  hostGone,
   backToLobby,
   createRoom,
   findMemberByToken,
@@ -115,7 +117,11 @@ export class Hub {
     try {
       if (typeof raw === 'string') {
         if (raw.length > MAX_MSG_BYTES) throw new RoomError('Message too large');
-        msg = JSON.parse(raw);
+        try {
+          msg = JSON.parse(raw);
+        } catch {
+          throw new RoomError('Bad message');
+        }
       } else msg = raw;
       if (!msg || typeof msg !== 'object' || typeof (msg as { t?: unknown }).t !== 'string') throw new RoomError('Bad message');
       await this.handle(c, msg);
@@ -134,7 +140,7 @@ export class Hub {
         if (c.code && c.memberId) {
           const r = this.rooms.get(c.code)?.last;
           const m = r?.members.find((x) => x.id === c.memberId);
-          if (m && now - m.lastSeen > SEEN_WRITE_EVERY_MS) await this.touch(c);
+          if (m && (now - m.lastSeen > SEEN_WRITE_EVERY_MS || (r && r.hostId !== m.id && hostGone(r, now, ONLINE_WINDOW_MS)))) await this.touch(c);
         }
         return;
       }
@@ -209,6 +215,7 @@ export class Hub {
       const m = r.members.find((x) => x.id === id);
       if (!m) return false;
       m.lastSeen = this.now();
+      claimHostIfGone(r, id, this.now(), ONLINE_WINDOW_MS);
       return true;
     }).catch(() => undefined);
   }
@@ -257,7 +264,10 @@ export class Hub {
     // Mark them online and enforce any expired timer, so a new arrival sees an up-to-date room.
     const fresh = await this.mutate(room.code, (r) => {
       const m = findMemberByToken(r, token);
-      if (m) m.lastSeen = this.now();
+      if (m) {
+        m.lastSeen = this.now();
+        claimHostIfGone(r, m.id, this.now(), ONLINE_WINDOW_MS);
+      }
       advance(r, this.now());
       return true;
     }).catch(() => room);

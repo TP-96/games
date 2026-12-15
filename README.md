@@ -54,6 +54,7 @@ npm test           # 117 tests: rules, AI, rooms, server, real Redis (if redis-s
 npm run build
 npm run test:e2e   # real browsers: friends join by code, reload mid-game, spectator, rematch, solo
                    # CHROME_PATH=/path/to/chrome if Chrome isn't at /usr/bin/google-chrome
+npm run test:e2e:full  # longer: six friends, lost signal, closed tab, host hand-over, every table style (about 4 min)
                    # E2E_REDIS_URL=redis://... to run the server on Redis
 ```
 

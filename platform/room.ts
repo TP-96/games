@@ -132,6 +132,27 @@ export function leaveRoom(room: Room, memberId: string): void {
   }
 }
 
+/** True when the host has not been seen for `windowMs` (closed the tab, lost signal for good). */
+export function hostGone(room: Room, now: number, windowMs: number): boolean {
+  const host = room.members.find((m) => m.id === room.hostId);
+  return !host || now - host.lastSeen >= windowMs;
+}
+
+/**
+ * Hand the host role to `memberId` if the host has gone quiet, so a lobby is never stuck without
+ * anyone able to press Start. Players with a seat are preferred over spectators.
+ */
+export function claimHostIfGone(room: Room, memberId: string, now: number, windowMs: number): boolean {
+  if (room.hostId === memberId || !hostGone(room, now, windowMs)) return false;
+  const me = room.members.find((m) => m.id === memberId);
+  if (!me) return false;
+  const seated = (id: string) => room.seats.some((s) => s.kind === 'human' && s.memberId === id);
+  const better = room.members.find((m) => m.id !== memberId && seated(m.id) && now - m.lastSeen < windowMs);
+  if (!seated(memberId) && better) return false;
+  room.hostId = memberId;
+  return true;
+}
+
 // ------------------------------------------------------------------ lobby (host only)
 
 function requireHost(room: Room, memberId: string) {

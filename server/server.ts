@@ -32,7 +32,21 @@ export function createGameServer(store: Store = storeFromEnv()): { server: Serve
       alive = false;
       ws.ping();
     }, 25_000);
-    ws.on('message', (data) => void conn.receive(String(data)));
+    // Simple flood guard: a burst of 60 messages, refilled at 30 a second. Real play sends a few.
+    let tokens = 60;
+    let last = Date.now();
+    ws.on('message', (data, isBinary) => {
+      const now = Date.now();
+      tokens = Math.min(60, tokens + ((now - last) / 1000) * 30);
+      last = now;
+      if (tokens < 1) {
+        ws.send(JSON.stringify({ t: 'error', message: 'Slow down', code: 'rate' }));
+        return;
+      }
+      tokens -= 1;
+      if (isBinary) return;
+      void conn.receive(String(data));
+    });
     ws.on('close', () => {
       clearInterval(beat);
       void conn.close();

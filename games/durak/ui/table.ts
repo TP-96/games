@@ -577,12 +577,15 @@ export class DurakTable {
       const dot = sm && !sm.bot ? `<i class="dot ${sm.online ? 'on' : ''}" title="${sm.online ? 'online' : 'offline'}"></i>` : sm?.bot ? '<i class="bot" title="computer">bot</i>' : '';
       const timer = turn && this.meta.deadline && !this.meta.away[s] && sm && !sm.bot ? `<span class="timer" data-timer></span>` : '';
       if (isBottom && tags.length === 0 && !timer) continue;
+      // Each opponent's chip must fit its share of the width, or chips overlap on phones at 5-6 players.
+      const maxW = isBottom ? '' : `;max-width:${Math.floor(G.W / (G.opp.length + 1)) - 4}px`;
       seatHtml.push(
-        `<div class="${cls}" style="left:${a.x}px;top:${top}px" data-seat="${s}">${dot}<b class="nm">${name}</b><span class="ct">${countTxt}</span>${tags.map((t) => `<span class="tag ${t}">${t}</span>`).join('')}${timer}</div>`,
+        `<div class="${cls}" style="left:${a.x}px;top:${top}px${maxW}" data-seat="${s}">${dot}<b class="nm">${name}</b><span class="ct">${countTxt}</span>${tags.map((t) => `<span class="tag ${t}">${t}</span>`).join('')}${timer}</div>`,
       );
     }
     this.seatsEl.innerHTML = seatHtml.join('');
     this.seatsEl.classList.toggle('compact', G.opp.length > 0 && G.W / G.opp.length < 200);
+    this.seatsEl.classList.toggle('tight', G.opp.length > 0 && G.W / (G.opp.length + 1) < 84);
 
     this.deckLabel.textContent = v.deckCount > 0 ? `${v.deckCount}` : '';
     this.deckLabel.style.left = `${G.deck.x + G.cw / 2}px`;

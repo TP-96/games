@@ -67,4 +67,56 @@ describe.skipIf(!hasRedis)('RedisStore with a real Redis', () => {
     await storeA.close();
     await storeB.close();
   });
+
+  it('12 rooms on 3 instances, with simultaneous clicks, all finish in agreement', async () => {
+    const stores = [0, 1, 2].map(() => new RedisStore(`redis://127.0.0.1:${PORT}`));
+    const clock = new FakeClock();
+    const hubs = stores.map((s, i) => makeHub(s, clock, i + 10));
+    const rng = createRng(77);
+    const wait = async (pred: () => boolean) => {
+      for (let i = 0; i < 1000 && !pred(); i++) await new Promise((r) => setTimeout(r, 5));
+      expect(pred()).toBe(true);
+    };
+    const rooms: TestClient[][] = [];
+    for (let r = 0; r < 12; r++) {
+      const host = new TestClient(hubs[r % 3], 'H');
+      await host.send({ t: 'create', gameId: 'durak', name: 'H' });
+      await wait(() => !!host.code);
+      await host.send({ t: 'removeSeat', seat: 1 });
+      await host.send({ t: 'settings', settings: { turnSeconds: 0, game: { variant: r % 2 ? 'perevodnoy' : 'podkidnoy' } } });
+      const ps = [host];
+      for (let i = 1; i < 2 + (r % 3); i++) {
+        const c = new TestClient(hubs[(r + i) % 3], 'P' + i);
+        await c.send({ t: 'join', code: host.code, name: 'P' + i });
+        ps.push(c);
+      }
+      rooms.push(ps);
+    }
+    await Promise.all(rooms.map((ps) => ps[0].send({ t: 'start' })));
+    await wait(() => rooms.every((ps) => ps.every((c) => !!c.view)));
+    for (let round = 0; round < 3000; round++) {
+      const live = rooms.filter((ps) => ps[0].view!.status === 'playing');
+      if (!live.length) break;
+      await Promise.all(live.flatMap((ps) => {
+        const movers = ps.filter((c) => c.view!.legal.length);
+        const pick = rng() < 0.2 ? movers : movers.filter((c) => c.seat === ps[0].view!.nextToAct).slice(0, 1);
+        return (pick.length ? pick : movers.slice(0, 1)).map((c) => {
+          const l = c.view!.legal;
+          const nt = l.filter((a) => a.type !== 'take');
+          const pool = nt.length && rng() < 0.85 ? nt : l;
+          return c.send({ t: 'act', action: pool[Math.floor(rng() * pool.length)] });
+        });
+      }));
+      await wait(() => live.every((ps) => ps.every((c) => c.index === ps[0].index)));
+    }
+    for (const ps of rooms) {
+      expect(ps[0].view!.status).toBe('finished');
+      for (const c of ps) {
+        expect(c.view!.loser).toBe(ps[0].view!.loser);
+        expect(c.errors.filter((e) => e.code === 'internal')).toEqual([]);
+      }
+    }
+    for (const h of hubs) await h.shutdown();
+    for (const s of stores) await s.close();
+  }, 240_000);
 });
