@@ -7,33 +7,37 @@
 :root[data-four] .cf.suit-C { --suit: var(--card-green); }
 
 /* ---------- faces ---------- */
+.si { display: block; width: 1em; height: 1em; }
 .cf-idx {
-  position: absolute; top: 0.2em; left: 0.26em;
-  display: flex; flex-direction: column; align-items: center;
-  font-family: var(--font-card); line-height: 0.88;
+  position: absolute; top: 0.22em; left: 0.16em; width: 1.05em;
+  display: flex; flex-direction: column; align-items: center; gap: 0.1em;
+  font-family: var(--font-card); line-height: 0.86;
 }
-.cf-r { font-size: 1.62em; font-weight: 700; font-stretch: 78%; letter-spacing: -0.04em; }
-.cf-s { font-size: 0.95em; margin-top: 0.06em; }
-.cf-big {
-  position: absolute; right: 0.16em; bottom: 0.02em;
-  font-size: 2.9em; line-height: 1;
-}
-.cf-ace {
-  position: absolute; inset: 0; display: grid; place-items: center;
-  font-size: 3.1em; line-height: 1; padding-top: 0.12em;
-}
+.cf-idx.cf-flip { top: auto; left: auto; bottom: 0.22em; right: 0.16em; transform: rotate(180deg); }
+.cf-r { font-size: 1.28em; font-weight: 700; font-stretch: 76%; letter-spacing: -0.05em; }
+.cf-s { font-size: 0.72em; }
+.cf-pips { position: absolute; left: 31%; right: 31%; top: 10%; bottom: 10%; }
+.cf-pip { position: absolute; font-size: 0.7em; transform: translate(-50%, -50%); line-height: 0; }
+.cf-pip.flip { transform: translate(-50%, -50%) rotate(180deg); }
+.cf-ace { position: absolute; inset: 0; display: grid; place-items: center; }
+.cf-ace > .si { font-size: 2.5em; }
+.cf-ace .leaf { grid-area: 1 / 1; width: 3.1em; height: 3.1em; }
+.cf-ace .leaf-suit { grid-area: 1 / 1; font-size: 0.85em; color: var(--card-face); margin-top: -0.25em; }
 .cf-court {
-  position: absolute; left: 14%; right: 14%; top: 34%; bottom: 9%;
-  border-radius: 0.38em;
-  background: color-mix(in srgb, var(--suit) 11%, transparent);
-  display: grid; place-items: center;
+  position: absolute; left: 24%; right: 24%; top: 13%; bottom: 13%;
+  border-radius: 0.3em;
+  background: color-mix(in srgb, var(--suit) 10%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--suit) 35%, transparent);
+  display: grid; grid-template-rows: 1fr auto; justify-items: center; align-items: center;
+  padding: 0.1em 0 0.25em;
 }
-.cf-letter {
-  font-family: var(--font-display); font-size: 2.55em; font-weight: 800; font-stretch: 118%;
-  line-height: 1; color: transparent;
-  -webkit-text-stroke: max(1.2px, 0.05em) var(--suit);
-}
-.cf-mark { position: absolute; right: 0.22em; top: 0.12em; font-size: 0.8em; }
+.cf-emblem { width: 100%; height: auto; max-height: 100%; }
+.cf-emblem .t { fill: var(--card-face); }
+.cf-court-suit { font-size: 0.7em; }
+.hockey-only { display: none !important; }
+:root[data-deck='hockey'] .hockey-only { display: grid !important; }
+:root[data-deck='hockey'] svg.hockey-only { display: block !important; }
+:root[data-deck='hockey'] .classic-only { display: none !important; }
 
 /* ---------- backs ---------- */
 .back {
@@ -48,14 +52,13 @@
   border: 1px solid var(--b2); border-radius: calc(var(--cw, 60px) * 0.06); opacity: 0.55;
 }
 .back::after {
-  content: '♠♥\A♣♦'; white-space: pre; text-align: center;
-  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
-  font-size: calc(var(--cw, 60px) * 0.16); line-height: 1.05; letter-spacing: 0.08em;
-  color: var(--b2);
-  padding: 0.35em 0.3em 0.3em 0.38em; border-radius: 999px;
-  background: var(--b1);
-  box-shadow: 0 0 0 1px var(--b2);
+  content: ''; position: absolute; left: 50%; top: 50%;
+  width: calc(var(--cw, 60px) * 0.46); height: calc(var(--cw, 60px) * 0.46);
+  transform: translate(-50%, -50%);
+  background-color: var(--b2);
+  -webkit-mask: var(--emblem) center / contain no-repeat; mask: var(--emblem) center / contain no-repeat;
 }
+.back { --emblem: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%22-6 -6 62 62%22%3E%3Ccircle cx=%2225%22 cy=%2225%22 r=%2230%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222.5%22/%3E%3Cg transform=%22translate%280 0%29%22%3E%3Cpath d=%22M12 2.2c2.9 2.6 9.5 7.3 9.5 12.1 0 2.8-2.2 4.9-4.9 4.9-1.5 0-2.8-.6-3.7-1.7.3 1.8 1.1 3.3 2.5 4.4H8.6c1.4-1.1 2.2-2.6 2.5-4.4-.9 1.1-2.2 1.7-3.7 1.7-2.7 0-4.9-2.1-4.9-4.9 0-4.8 6.6-9.5 9.5-12.1Z%22/%3E%3C/g%3E%3Cg transform=%22translate%2826 0%29%22%3E%3Cpath d=%22M12 21.3C9.2 19.2 2.4 14.3 2.4 8.7 2.4 5.6 4.8 3.2 7.8 3.2c1.8 0 3.3.9 4.2 2.3.9-1.4 2.4-2.3 4.2-2.3 3 0 5.4 2.4 5.4 5.5 0 5.6-6.8 10.5-9.6 12.6Z%22/%3E%3C/g%3E%3Cg transform=%22translate%280 26%29%22%3E%3Ccircle cx=%2212%22 cy=%227.1%22 r=%224.4%22/%3E%3Ccircle cx=%226.8%22 cy=%2213.7%22 r=%224.4%22/%3E%3Ccircle cx=%2217.2%22 cy=%2213.7%22 r=%224.4%22/%3E%3Cpath d=%22M10.9 11.5h2.2c.1 4.4 1 7.9 2.9 10.3H8c1.9-2.4 2.8-5.9 2.9-10.3Z%22/%3E%3C/g%3E%3Cg transform=%22translate%2826 26%29%22%3E%3Cpath d=%22M12 1.6c2.3 3.6 5 7 8.4 10.4-3.4 3.4-6.1 6.8-8.4 10.4-2.3-3.6-5-7-8.4-10.4C7 8.6 9.7 5.2 12 1.6Z%22/%3E%3C/g%3E%3C/svg%3E"); }
 :root[data-back='crimson'] .back:not([data-b]), .back[data-b='crimson'] { --b1: #c8352a; }
 :root[data-back='midnight'] .back:not([data-b]), .back[data-b='midnight'] {
   --b1: #1b2442; --b2: #d9c48a;
@@ -82,3 +85,12 @@
   --pat: radial-gradient(circle at 50% 0, transparent 3px, rgba(255, 255, 255, 0.22) 3.5px, transparent 4.5px);
   --pat-size: 9px;
 }
+
+/* Hockey back: royal blue with white jersey stripes and a maple leaf. Original design. */
+:root[data-back='maple'] .back:not([data-b]), .back[data-b='maple'] {
+  --b1: #0e3d8c; --b2: #ffffff;
+  --pat: linear-gradient(to bottom, transparent 14%, #fff 14% 18%, transparent 18% 22%, #fff 22% 24%, transparent 24% 76%, #fff 76% 78%, transparent 78% 82%, #fff 82% 86%, transparent 86%);
+  --pat-size: 100% 100%;
+  --emblem: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M12 .8l1.7 4.1 2.3-1-.9 5.3 3.4-3.1.8 2.2 3.6-.7-1.3 3.7 1.9 1-4.8 3.9.6 2.3-6-1 .2 5.7h-3l.2-5.7-6 1 .6-2.3L.4 12.3l1.9-1L1 7.6l3.6.7.8-2.2 3.4 3.1L7.9 3.9l2.3 1Z%22/%3E%3C/svg%3E");
+}
+:root[data-back='maple'] .back:not([data-b])::after, .back[data-b='maple']::after { width: calc(var(--cw, 60px) * 0.58); height: calc(var(--cw, 60px) * 0.58); }

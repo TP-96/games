@@ -77,6 +77,11 @@
 :root[data-table='burgundy'] { --felt: #5e1a26; --felt-line: rgba(255, 220, 200, 0.22); --felt-ink: rgba(255, 240, 235, 0.85); }
 :root[data-table='graphite'] { --felt: #2b2e33; --felt-line: rgba(255, 255, 255, 0.16); --felt-ink: rgba(255, 255, 255, 0.8); }
 :root[data-table='sand'] { --felt: #d8c9a9; --felt-line: rgba(60, 40, 10, 0.25); --felt-ink: rgba(50, 35, 10, 0.8); --felt-texture-opacity: 0.35; }
+:root[data-table='rink'] {
+  --felt: #e9f1f6; --felt-line: rgba(14, 61, 140, 0.35); --felt-ink: rgba(10, 30, 60, 0.75);
+  --felt-texture: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1000 600%22 preserveAspectRatio=%22none%22%3E%3Cg fill=%22none%22 stroke-width=%226%22%3E%3Cpath stroke=%22%23c8202a%22 d=%22M500 0v600%22/%3E%3Cpath stroke=%22%231d4fa3%22 stroke-width=%2212%22 d=%22M330 0v600M670 0v600%22/%3E%3Ccircle stroke=%22%231d4fa3%22 cx=%22500%22 cy=%22300%22 r=%2290%22/%3E%3Ccircle stroke=%22%23c8202a%22 cx=%22160%22 cy=%22150%22 r=%2270%22/%3E%3Ccircle stroke=%22%23c8202a%22 cx=%22160%22 cy=%22450%22 r=%2270%22/%3E%3Ccircle stroke=%22%23c8202a%22 cx=%22840%22 cy=%22150%22 r=%2270%22/%3E%3Ccircle stroke=%22%23c8202a%22 cx=%22840%22 cy=%22450%22 r=%2270%22/%3E%3Cpath stroke=%22%23c8202a%22 stroke-width=%224%22 d=%22M60 0v600M940 0v600%22/%3E%3C/g%3E%3Cg fill=%22%23c8202a%22%3E%3Ccircle cx=%22160%22 cy=%22150%22 r=%229%22/%3E%3Ccircle cx=%22160%22 cy=%22450%22 r=%229%22/%3E%3Ccircle cx=%22840%22 cy=%22150%22 r=%229%22/%3E%3Ccircle cx=%22840%22 cy=%22450%22 r=%229%22/%3E%3Ccircle cx=%22500%22 cy=%22300%22 r=%227%22 fill=%22%231d4fa3%22/%3E%3C/g%3E%3C/svg%3E");
+  --felt-texture-size: 100% 100%; --felt-texture-opacity: 0.55; --felt-blend: normal;
+}
 :root[data-table='walnut'] {
   --felt: #5b3b24; --felt-line: rgba(255, 225, 190, 0.22); --felt-ink: rgba(255, 240, 225, 0.85);
   --felt-texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.008 .28' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .32 0 0 0 0 .18 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E");
@@ -312,12 +317,12 @@ dialog .row { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wra
 .sp-preview { border-radius: var(--r-lg); overflow: hidden; }
 .sp-felt {
   position: relative; height: 112px; background: var(--felt); display: flex; align-items: center; justify-content: center; gap: 10px;
-  isolation: isolate; --cw: 58px;
+  isolation: isolate; --cw: 50px; gap: 8px;
 }
-.sp-felt::before { content: ''; position: absolute; inset: 0; background-image: var(--felt-texture); background-size: var(--felt-texture-size, 180px); opacity: var(--felt-texture-opacity, 0.5); mix-blend-mode: overlay; z-index: -1; }
+.sp-felt::before { content: ''; position: absolute; inset: 0; background-image: var(--felt-texture); background-size: var(--felt-texture-size, 180px); opacity: var(--felt-texture-opacity, 0.5); mix-blend-mode: var(--felt-blend, overlay); z-index: -1; }
 .sp-card, .sp-back {
-  position: relative; width: 58px; height: 81px; flex: none; overflow: hidden;
-  border-radius: 6px; font-family: var(--font-card); font-size: 14.5px;
+  position: relative; width: 50px; height: 70px; flex: none; overflow: hidden;
+  border-radius: 6px; font-family: var(--font-card); font-size: 12.5px;
   box-shadow: 0 0.5px 1px rgba(0, 0, 0, 0.2), 0 4px 12px -2px rgba(0, 0, 0, 0.35);
 }
 .sp-card { background: var(--card-face); border: 1px solid var(--card-edge); }

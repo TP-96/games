@@ -27,5 +27,8 @@ await shot('cards-solo-phone-dark', '/solo/durak?speed=test', phone, 'dark', { t
 await shot('cards-solo-desk-walnut', '/solo/durak?speed=test', desk, 'light', { table: 'walnut', back: 'saffron', four: true }, solo(2));
 await shot('cards-solo-desk-dark-burgundy', '/solo/durak?speed=test', desk, 'dark', { table: 'burgundy', back: 'ink', face: 'light' }, solo(1));
 await shot('picker-phone-dark', '/', phone, 'dark', { table: 'graphite', back: 'forest' }, async (p) => { await p.click('[data-style-btn]'); await p.waitForTimeout(300); });
+await shot('hockey-phone-light', '/solo/durak?speed=test', phone, 'light', { deck: 'hockey', table: 'rink', back: 'maple' }, solo(2));
+await shot('hockey-desk-dark', '/solo/durak?speed=test', desk, 'dark', { deck: 'hockey', table: 'rink', back: 'maple' }, solo(2));
+await shot('hockey-picker-phone', '/', phone, 'light', { deck: 'hockey', table: 'rink', back: 'maple' }, async (p) => { await p.click('[data-style-btn]'); await p.waitForTimeout(300); });
 await shot('picker-desk-light', '/', desk, 'light', { table: 'sand', back: 'lilac', four: true }, async (p) => { await p.click('[data-style-btn]'); await p.waitForTimeout(300); });
 await b.close();

@@ -107,7 +107,7 @@ function route() {
 
 function header(extra = '') {
   return `<header class="top">
-    <a class="brand" href="/" data-link><span class="mark">♥</span>${SITE}</a>
+    <a class="brand" href="/" data-link><span class="mark"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.3C9.2 19.2 2.4 14.3 2.4 8.7 2.4 5.6 4.8 3.2 7.8 3.2c1.8 0 3.3.9 4.2 2.3.9-1.4 2.4-2.3 4.2-2.3 3 0 5.4 2.4 5.4 5.5 0 5.6-6.8 10.5-9.6 12.6Z"/></svg></span>${SITE}</a>
     <span class="spacer"></span>${extra}
     <button class="icon" data-style-btn title="Table style" aria-label="Table style">${STYLE_ICON}</button>
     <button class="icon" data-theme-btn></button>

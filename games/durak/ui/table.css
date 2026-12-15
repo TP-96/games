@@ -20,7 +20,7 @@
   touch-action: manipulation;
   isolation: isolate;
 }
-.dk-board::before { content: ''; position: absolute; inset: 0; background-image: var(--felt-texture); background-size: var(--felt-texture-size, 180px); opacity: var(--felt-texture-opacity, 0.5); mix-blend-mode: overlay; pointer-events: none; z-index: 0; }
+.dk-board::before { content: ''; position: absolute; inset: 0; background-image: var(--felt-texture); background-size: var(--felt-texture-size, 180px); opacity: var(--felt-texture-opacity, 0.5); mix-blend-mode: var(--felt-blend, overlay); pointer-events: none; z-index: 0; }
 .dk-cards, .dk-seats { position: absolute; inset: 0; }
 .dk-seats { pointer-events: none; z-index: 800; }
 

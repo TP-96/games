@@ -20,6 +20,7 @@
         const r = document.documentElement;
         r.dataset.table = st.table || 'green';
         r.dataset.back = st.back || 'crimson';
+        r.dataset.deck = st.deck === 'hockey' ? 'hockey' : 'classic';
         if (st.face === 'light' || st.face === 'dark') r.dataset.face = st.face;
         if (st.four) r.dataset.four = '';
       } catch {}
