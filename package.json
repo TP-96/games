@@ -1,0 +1,29 @@
+{
+  "name": "parlour-games",
+  "version": "1.0.0",
+  "description": "Card games with friends: rooms with join codes, live play over WebSockets. First game: Durak.",
+  "scripts": {
+    "dev": "concurrently -k -n server,web \"tsx watch server/dev.ts\" \"vite\"",
+    "server": "tsx server/dev.ts",
+    "build": "tsc -p . && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:e2e": "node e2e/run.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/ws": "^8.18.2",
+    "concurrently": "^10.1.0",
+    "playwright-core": "^1.66.0",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
+  },
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "redis": "^6.4.0",
+    "ws": "^8.23.2"
+  }
+}
