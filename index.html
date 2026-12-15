@@ -16,6 +16,12 @@
       try {
         const t = localStorage.getItem('hub.theme');
         if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+        const st = JSON.parse(localStorage.getItem('hub.style') || '{}');
+        const r = document.documentElement;
+        r.dataset.table = st.table || 'green';
+        r.dataset.back = st.back || 'crimson';
+        if (st.face === 'light' || st.face === 'dark') r.dataset.face = st.face;
+        if (st.four) r.dataset.four = '';
       } catch {}
     </script>
   </head>

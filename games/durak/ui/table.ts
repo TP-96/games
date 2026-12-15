@@ -1,9 +1,10 @@
+import './cards.css';
 import './table.css';
-import { Card, SUIT_NAME, SUIT_SYMBOL, cardId, isRed, sameCard, sortHand } from '../engine/cards.js';
+import { Card, SUIT_NAME, SUIT_SYMBOL, cardId, sameCard, sortHand } from '../engine/cards.js';
 import type { Action, TablePair } from '../engine/game.js';
 import type { DurakView } from '../module.js';
 import type { WireStep } from '../../../platform/types.js';
-import { cardFaceHtml, cardTitle } from './cardface.js';
+import { cardFaceHtml, cardTitle, suitClass } from './cardface.js';
 
 export interface SeatMeta {
   bot: boolean;
@@ -389,7 +390,8 @@ export class DurakTable {
   }
 
   private fillFace(el: HTMLElement, card: Card) {
-    el.classList.toggle('red', isRed(card.suit));
+    el.classList.remove('suit-S', 'suit-H', 'suit-D', 'suit-C');
+    el.classList.add('cf', suitClass(card));
     el.setAttribute('aria-label', cardTitle(card));
     el.innerHTML = `<div class="lift"><div class="inner"><div class="face front">${cardFaceHtml(card)}</div><div class="face back"></div></div></div>`;
     el.dataset.face = '1';
@@ -588,7 +590,7 @@ export class DurakTable {
     this.discardLabel.textContent = v.discard.length ? `${v.discard.length}` : '';
     this.discardLabel.style.left = `${G.discard.x + G.cw / 2}px`;
     this.discardLabel.style.top = `${G.discard.y + G.ch + 6}px`;
-    this.trumpEl.innerHTML = `<span class="sym ${isRed(v.trumpSuit) ? 'red' : ''}">${SUIT_SYMBOL[v.trumpSuit]}</span><span class="lbl">Trump<br><b>${SUIT_NAME[v.trumpSuit]}</b></span>`;
+    this.trumpEl.innerHTML = `<span class="sym cf suit-${v.trumpSuit}">${SUIT_SYMBOL[v.trumpSuit]}</span><span class="lbl">Trump<br><b>${SUIT_NAME[v.trumpSuit]}</b></span>`;
     this.toastEl.style.top = `${G.topBand + 8}px`;
 
     // Buttons.

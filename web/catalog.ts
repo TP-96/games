@@ -46,8 +46,7 @@ function fan(ids: string[]) {
   return `<div class="art-fan">${ids
     .map((id, i) => {
       const c = parseCard(id);
-      const red = c.suit === 'H' || c.suit === 'D';
-      return `<div class="art-card ${red ? 'red' : ''}" style="--i:${i - (ids.length - 1) / 2}">${cardFaceHtml(c)}</div>`;
+      return `<div class="art-card cf suit-${c.suit}" style="--i:${i - (ids.length - 1) / 2}">${cardFaceHtml(c)}</div>`;
     })
     .join('')}</div>`;
 }

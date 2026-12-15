@@ -119,9 +119,13 @@ try {
   const handSize = async (p) => (await p.$$('.dk-card.mine')).length;
   await host.waitForTimeout(400);
   (await handSize(host)) === 6 && (await handSize(friend)) === 6 ? ok('6 cards each') : fail('hands are not 6 cards');
-  const visibleFaces = await friend.evaluate(() => [...document.querySelectorAll('.dk-card')].filter((e) => !e.classList.contains('mine') && e.dataset.face === '1' && !e.classList.contains('down')).length);
-  visibleFaces <= 1 ? ok('friend sees no other player’s cards face up (only the trump)') : fail(`friend sees ${visibleFaces} face-up cards`);
-
+  const leak = await friend.evaluate(() => {
+    const cards = [...document.querySelectorAll('.dk-card')];
+    // Other players' cards are placeholders (ids h<seat>-<n>) with no face at all.
+    const opp = cards.filter((e) => /^h\d+-/.test(e.dataset.id));
+    return { opp: opp.length, withFace: opp.filter((e) => e.dataset.face === '1' || e.textContent.trim()).length };
+  });
+  leak.opp > 0 && leak.withFace === 0 ? ok(`the friend's page holds ${leak.opp} opponent cards with no faces in the DOM`) : fail(`opponent cards leaked: ${JSON.stringify(leak)}`);
   // Spectator joins by link mid-game.
   const watcher = await newPlayer('watcher', phone, 'light');
   await watcher.goto(`${base}/r/${code}?speed=test`);

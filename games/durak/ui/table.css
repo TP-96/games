@@ -18,7 +18,9 @@
   box-shadow: inset 0 0 0 6px var(--felt), inset 0 0 0 7px var(--felt-line);
   perspective: 1400px;
   touch-action: manipulation;
+  isolation: isolate;
 }
+.dk-board::before { content: ''; position: absolute; inset: 0; background-image: var(--felt-texture); background-size: var(--felt-texture-size, 180px); opacity: var(--felt-texture-opacity, 0.5); mix-blend-mode: overlay; pointer-events: none; z-index: 0; }
 .dk-cards, .dk-seats { position: absolute; inset: 0; }
 .dk-seats { pointer-events: none; z-index: 800; }
 
@@ -43,73 +45,21 @@
 .dk-card.down .inner { transform: rotateY(180deg); }
 .dk-card .face {
   position: absolute; inset: 0;
-  border-radius: calc(var(--cw) * 0.075);
+  border-radius: calc(var(--cw) * 0.1);
   backface-visibility: hidden; -webkit-backface-visibility: hidden;
-  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.18), 0 2px 6px rgba(0, 0, 0, 0.16);
+  box-shadow: 0 0.5px 1px rgba(0, 0, 0, 0.2), 0 3px 10px -2px rgba(0, 0, 0, 0.28);
   overflow: hidden;
 }
 .dk-card.flat .face { box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.25); }
-.dk-card .front {
-  background: var(--card);
-  color: var(--card-black);
-  border: 1px solid var(--card-line);
-  font-family: var(--font-card);
-}
-.dk-card.red .front { color: var(--card-red); }
-.dk-card .back {
-  transform: rotateY(180deg);
-  background-color: var(--card);
-  border: 1px solid var(--card-line);
-  padding: calc(var(--cw) * 0.06);
-}
-.dk-card .back::before {
-  content: '';
-  position: absolute; inset: calc(var(--cw) * 0.06);
-  border-radius: calc(var(--cw) * 0.04);
-  background-color: var(--back);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M6 0 12 6 6 12 0 6Z' fill='none' stroke='white' stroke-opacity='.55' stroke-width='.8'/%3E%3Ccircle cx='6' cy='6' r='1.1' fill='white' fill-opacity='.55'/%3E%3C/svg%3E");
-  background-size: calc(var(--cw) * 0.16) calc(var(--cw) * 0.16);
-  background-position: center;
-}
-
-.idx {
-  position: absolute; display: flex; flex-direction: column; align-items: center;
-  line-height: 0.9; font-weight: 700;
-  font-stretch: 75%;
-}
-.idx .r { font-size: 1em; letter-spacing: -0.03em; }
-.idx .s { font-size: 0.78em; margin-top: 0.08em; }
-.idx.tl { top: 0.22em; left: 0.24em; }
-.idx.br { bottom: 0.22em; right: 0.24em; transform: rotate(180deg); }
-
-.pips { position: absolute; inset: 9% 16%; }
-.pips i {
-  position: absolute; font-style: normal;
-  font-size: 0.86em; line-height: 1;
-  transform: translate(-50%, -50%);
-}
-.pips i.flip { transform: translate(-50%, -50%) rotate(180deg); }
-.ace { position: absolute; inset: 0; display: grid; place-items: center; font-size: 2.3em; line-height: 1; }
-
-.court { position: absolute; inset: 15% 20%; }
-.court-frame {
-  position: absolute; inset: 0;
-  border: 1.5px solid currentColor;
-  border-radius: 0.12em;
-  display: grid; grid-template-rows: 1fr auto 1fr; place-items: center;
-  background:
-    repeating-linear-gradient(135deg, transparent 0 3px, color-mix(in srgb, currentColor 10%, transparent) 3px 4px);
-}
-.court .cl { font-family: var(--font-display); font-size: 1.7em; font-weight: 800; font-stretch: 112%; line-height: 1; }
-.court .cs { font-size: 0.62em; line-height: 1; }
-.court .cs.flip { transform: rotate(180deg); }
+.dk-card .front { background: var(--card-face); border: 1px solid var(--card-edge); }
+.dk-card .back { transform: rotateY(180deg); }
 
 /* states */
 .dk-card.mine.playable { cursor: pointer; }
 @media (hover: hover) {
   .dk-card.mine.playable:hover .lift { transform: translateY(-12%); }
 }
-.dk-card.mine.dim .front { filter: grayscale(0.35) brightness(0.9); }
+.dk-card.mine.dim .front::after { content: ''; position: absolute; inset: 0; background: #000; opacity: 0.12; }
 .dk-card.selected .lift { transform: translateY(-18%) !important; }
 .dk-card.selected .front { outline: 3px solid var(--select); outline-offset: -1px; }
 .dk-card.target { cursor: pointer; }
@@ -176,11 +126,11 @@
 .dk-trump { display: flex; align-items: center; gap: 8px; }
 .dk-trump .sym {
   display: grid; place-items: center;
-  width: 36px; height: 36px; border-radius: 6px;
-  background: var(--card); color: var(--card-black); border: 1.5px solid var(--ink);
+  width: 36px; height: 44px; border-radius: 6px;
+  background: var(--card-face); color: var(--suit); border: 1px solid var(--card-edge);
+  box-shadow: 0 2px 6px -2px rgba(0, 0, 0, 0.3);
   font-size: 22px; line-height: 1;
 }
-.dk-trump .sym.red { color: var(--card-red); }
 .dk-trump .lbl { font-size: 11px; line-height: 1.2; color: var(--muted); }
 .dk-trump .lbl b { color: var(--ink); font-size: 13px; }
 .dk-status { font-size: 15px; color: var(--muted); line-height: 1.3; }

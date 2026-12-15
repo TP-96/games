@@ -3,6 +3,9 @@ import { CATALOG, CatalogGame, TableHandle, gameById } from './catalog.js';
 import { LocalTransport, RemoteTransport, Transport, serverUrl, ConnStatus } from './net.js';
 import type { PublicRoom, RoomSettings, ServerMsg, WireStep } from '../platform/types.js';
 import { esc } from '../games/durak/ui/table.js';
+import { applyStyle, openStylePicker } from './style-prefs.js';
+import { cardFaceHtml } from '../games/durak/ui/cardface.js';
+import { parseCard } from '../games/durak/engine/cards.js';
 
 const SITE = 'Parlour';
 const app = document.getElementById('app')!;
@@ -66,6 +69,13 @@ document.addEventListener('click', (e) => {
   }
 });
 
+const STYLE_ICON =
+  '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3.5" y="5" width="10" height="14" rx="2" transform="rotate(-8 8.5 12)"/><rect x="10.5" y="5" width="10" height="14" rx="2" transform="rotate(8 15.5 12)" fill="var(--page)"/></svg>';
+document.addEventListener('click', (e) => {
+  if ((e.target as HTMLElement).closest('[data-style-btn]')) openStylePicker(dialog, (id) => cardFaceHtml(parseCard(id)));
+});
+applyStyle();
+
 // ------------------------------------------------------------------ routing
 
 let cleanup: (() => void) | null = null;
@@ -99,6 +109,7 @@ function header(extra = '') {
   return `<header class="top">
     <a class="brand" href="/" data-link><span class="mark">♥</span>${SITE}</a>
     <span class="spacer"></span>${extra}
+    <button class="icon" data-style-btn title="Table style" aria-label="Table style">${STYLE_ICON}</button>
     <button class="icon" data-theme-btn></button>
   </header>`;
 }

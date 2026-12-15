@@ -8,7 +8,8 @@ until they come back. The first game is **Durak**; the room system is shared, so
   turn timer, reconnect after a reload or network drop, rematches, per-room scoreboard.
 * **Solo:** play the computer entirely in the browser (no server needed).
 * **Fair:** the server is authoritative and only ever sends each player their own cards.
-* **Looks:** printed-card design with traditional pip layouts, light and dark themes, mobile first.
+* **Looks:** modern card faces (big corner ranks, light or dark faces, optional four-colour suits),
+  six tables and six card backs that each player picks for themselves, light and dark themes, mobile first.
 
 ## How it runs on Vercel
 
